@@ -1,0 +1,28 @@
+appId: com.tftpclient.desktop
+productName: TFTP Client
+directories:
+  buildResources: resources
+  output: release
+files:
+  - "!**/*"
+  - out/**/*
+  - package.json
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: ${productName}-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+mac:
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+  category: public.app-category.utilities
+linux:
+  target:
+    - target: AppImage
+      arch: [x64]
+  category: Utility
